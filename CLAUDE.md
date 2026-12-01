@@ -25,8 +25,9 @@
 | `classicplayer` | クラシック名曲プレイヤー | jp.vntech.classic | id6837931432 | GitHub Pages（`kate941-su.github.io/classicplayer/privacy/`・`/support/`。ストアの掲載文に合わせた） | リポジトリ `~/classicmusic`。CMSL の音源・ライセンス表記が必須 |
 | `fuyoshift` | 扶養バイト管理 | jp.vntech.fuyoshift | 未公開（2026-11-26 時点で TestFlight） | `/fuyoshift`、`/fuyoshift/support`、`/fuyoshift/terms` | リポジトリ `~/arbeit`。「目安であり保証しない」「公的機関と無関係」の注意書き必須。App Store に出たらバッジを足す |
 | `tabipoke` | タビポケ | なし（iOS 専用） | id6837183118 | `/tabipoke`、`/tabipoke/support`、`/tabipoke/terms` | リポジトリ `~/tabipoke`。iPhone 専用・iOS 26 以降。掲載文は App Store から取得 |
+| `emojipop` | えもじ Pop | jp.vntech.emojipop（2026-12-01 時点で Play 未公開） | id6840171769 | `/emojipop`、`/emojipop/support`、`/emojipop/terms` | リポジトリ `~/emojipop`。掲載文は App Store から取得。Play に出たらバッジを足す。Noto Emoji のライセンス表記を載せる |
+| `world-info` | World Info | com.worldinfo.app | なし | `/world-info`、`/world-info/support`、`/world-info/terms` | リポジトリ `~/world_info_flutter`。LP は Play に出ている旧版（2 か国比較）に合わせた。2.0（地図・ランキング・クイズ）が出たら取り込み直して書き直す。スクショは英語のストア画像のみで card 表示 |
 | — | 血圧手帳 | com.kaitokitaya.pressure_management | なし | — | LP なし。フッターの一覧のみ |
-| — | World Info | com.worldinfo.app | なし | — | LP なし。フッターの一覧のみ |
 
 ## 構成
 
@@ -45,6 +46,8 @@ public/apps/<slug>/           icon.webp、screens/（素の画面）または sc
 public/badges/                ストアの公式バッジ（日本語）。加工しない
 data/listings/<slug>.json     Play の掲載データの控え（文言を書くときの参照用。ページからは読まない）
 scripts/fetch-store-listing.mjs  Play / App Store から上記の素材を取得
+scripts/import-screens.sh     アプリのリポジトリの素の画面を webp にして取り込む
+scripts/contact-sheet.sh      画像を横に並べた確認用 PNG を作る
 .claude/skills/app-lp/        LP の追加・更新の手順（スキル）とひな形
 .claude/skills/app-news/      お知らせ記事の追加の手順（スキル）とひな形
 .claude/rules/design.md       デザインのルール（shadcn/ui、色とグラデーションを抑える、スクショの見せ方）
@@ -61,7 +64,9 @@ npm run lint
 npm run typecheck            # next typegen && tsc
 npm run build
 npm run fetch-listing -- <slug> <androidPackageId> [iosBundleId]
-npm run fetch-listing -- <slug> - <iosBundleId>   # iOS 専用アプリ
+npm run fetch-listing -- <slug> - <iosBundleId>   # iOS 専用アプリ（Play 未公開のときも）
+npm run import-screens -- <slug> <素の画面のフォルダ> [名前 ...]  # 素の画面（PNG）を public/apps/<slug>/screens/*.webp に
+npm run contact-sheet -- <出力.png> <画像...>      # スクショを横に並べた確認用の 1 枚
 npx shadcn@4.23.1 add <component>                 # shadcn/ui のコンポーネントを追加
 ```
 
@@ -89,6 +94,7 @@ Node は `.nvmrc`（24）。CI（`.github/workflows/ci.yml`）は PR ごとに l
 - 2026-11-26: デザインのルールを決定（UI は shadcn/ui、色とグラデーションを抑える）。詳細は `.claude/rules/design.md`
 - 2026-11-26: ストアで公開済みのアプリ（ピアノタップ・クラシック名曲プレイヤー・扶養バイト管理・タビポケ）の LP を追加。ストア未公開のアプリ（cookhub・tora・radigollira・クチコミ番）は公開されてから追加する
 - 2026-11-26: dopadatsu・data-holder・stacklens・ピアノタップは素の日本語の画面が手元に無いため card 表示。各リポジトリで素の画面を撮ったら `device` に切り替える
+- 2026-12-01: えもじ Pop（App Store のみ）と World Info（Play に出ている旧版）の LP を追加。World Info はフッターの「LP なし」一覧から LP 付きに移した
 - 2026-11-12: データホルダーの NFC 読み取り画面のスクショはまだ無い。POINT 03 はテキストのみのまま。用意できたら `public/apps/data-holder/screenshots/` に置き、`features[2].image` に指定する
 
 ## 未決事項

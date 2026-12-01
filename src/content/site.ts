@@ -6,9 +6,11 @@ import pianotap from "./apps/pianotap";
 import classicplayer from "./apps/classicplayer";
 import fuyoshift from "./apps/fuyoshift";
 import tabipoke from "./apps/tabipoke";
+import emojipop from "./apps/emojipop";
+import worldInfo from "./apps/world-info";
 
 /** LP を持つアプリ。並び順がトップページとフッターの一覧の順になる */
-export const apps: AppLP[] = [dopadatsu, dataHolder, stacklens, pianotap, classicplayer, fuyoshift, tabipoke];
+export const apps: AppLP[] = [dopadatsu, dataHolder, stacklens, pianotap, classicplayer, fuyoshift, tabipoke, emojipop, worldInfo];
 
 /** LP を持たない自社アプリ（フッターの一覧にだけ載せる） */
 export const externalApps: ExternalApp[] = [
@@ -17,12 +19,6 @@ export const externalApps: ExternalApp[] = [
     tagline: "血圧記録とグラフ",
     icon: "/apps/blood-pressure/icon.webp",
     href: "https://play.google.com/store/apps/details?id=com.kaitokitaya.pressure_management",
-  },
-  {
-    name: "World Info",
-    tagline: "230 か国の情報を比較",
-    icon: "/apps/world-info/icon.webp",
-    href: "https://play.google.com/store/apps/details?id=com.worldinfo.app",
   },
 ];
 

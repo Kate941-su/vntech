@@ -28,9 +28,16 @@ description: 自社モバイルアプリの宣伝 LP（このリポジトリの 
    npm run fetch-listing -- <slug> - <iosBundleId>   # iOS 専用アプリ（App Store から取る）
    ```
    - `public/apps/<slug>/icon.webp` と `screenshots/NN.webp`、`data/listings/<slug>.json`（タイトル・説明文・App Store の URL）ができる
-   - Play の開発者ページ（`site.googlePlayDeveloper`）で package ID を確認できる
-3. **スクショを選ぶ**（取り込んだ画像を目で見て確認する。ffmpeg で横に並べると速い）
-   - まずアプリのリポジトリに**素の画面**（`build/store_screenshots/raw/.../ja/phone/*.png` など）があるか探す。あれば `public/apps/<slug>/screens/` に webp で置き、`screenshots.style: "device"` にする（design.md §3）。ストアから取った `screenshots/` は使わないので消す
+   - package ID / bundle ID はアプリのリポジトリの `android/app/build.gradle*`（`applicationId`）と `ios/Runner.xcodeproj/project.pbxproj`（`PRODUCT_BUNDLE_IDENTIFIER`）で確認できる。Play の開発者ページ（`site.googlePlayDeveloper`）でもよい
+   - Play が `404` で止まるのは Play で未公開のとき。App Store に出ていれば `- <iosBundleId>` で取り込み、`stores.googlePlay` は書かない（公開されたら足す、と設定ファイルにコメントを残す）
+   - アプリのリポジトリの CLAUDE.md で、作り直し中・未公開などの状況と、表現の制約を確認する。LP は**いまストアに出ている版**に合わせる
+3. **スクショを選ぶ**（取り込んだ画像を目で見て確認する）
+   ```sh
+   npm run contact-sheet -- <出力.png> public/apps/<slug>/screenshots/*.webp   # 横に並べた 1 枚を作って Read で見る
+   npm run import-screens -- <slug> <素の画面のフォルダ> [名前 ...]            # 素の画面を screens/<名前>.webp に変換。aspect も表示
+   ```
+   - まずアプリのリポジトリに**素の画面**（`build/store_screenshots/raw/.../ja/phone/*.png` など）があるか探す。あれば `import-screens` で `public/apps/<slug>/screens/` に取り込み、`screenshots.style: "device"` にする（design.md §3）。ストアから取った `screenshots/` は使わないので消す。LP で使わない画面も消す
+   - 日本語のフィーチャーグラフィックはアプリのリポジトリの `fastlane/metadata/android/ja-JP/images/featureGraphic.png` にあることが多い（`seo.ogImage` に使う）
    - Play はスマホ用とタブレット用が混ざって返る。スマホ用の分だけ残して、ほかは消す
    - 日本語の掲載に英語の画像しかない場合は、アプリのリポジトリ（`fastlane/screenshots/ja` や `store/play/ja`）から日本語版を持ってくる。`sips -s format png -Z 1600` で縮小
    - 機能紹介に使う画像が無い機能は、`image` を省くとテキストだけのブロックになる（できれば画像を用意してもらう）
@@ -41,9 +48,14 @@ description: 自社モバイルアプリの宣伝 LP（このリポジトリの 
    - `stores`: App Store に無いアプリ（Android 専用など）は `appStore` を書かない → バッジが出ない
    - `links`: プライバシーポリシー・サポートは `https://privacy-policy-root.vercel.app/<name>`（そのリポジトリの `policies/` `support/` にある名前。slug と違うことがある。例: stacklens → `stack-lens`）。`curl -o /dev/null -w '%{http_code}'` で 200 を確認してから書く
    - `seo.ogImage`: 日本語のフィーチャーグラフィック（1024x500）があれば `public/apps/<slug>/feature-graphic.png` に置いて指定。無ければ省略（アイコンになる）
-5. **登録**: `src/content/site.ts` の `apps` に import して加える（並び順＝表示順）。LP を作らないアプリは `externalApps` に入れるだけ
+5. **登録**: `src/content/site.ts` の `apps` に import して加える（並び順＝表示順）。LP を作らないアプリは `externalApps` に入れるだけ（`externalApps` にあったアプリに LP を作ったら、そこからは消す）
 6. **確認**: `npm run lint && npm run typecheck && npm run build`、`npx next start` で PC 幅とスマホ幅を目視
    - ヘッドレス Chrome はウィンドウを約 500px 未満にできない。スマホ幅は 390px の iframe を並べた HTML を撮る
+     ```sh
+     CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+     "$CH" --headless=new --hide-scrollbars --window-size=1280,3600 --screenshot=<出力.png> http://localhost:3000/<slug>
+     # スマホ幅: <iframe src="http://localhost:3000/<slug>" width=390 height=2400> を並べた HTML を --virtual-time-budget=4000 で撮る
+     ```
 7. **CLAUDE.md の「アプリ一覧」表を更新**し、コミット → push → PR（マージはユーザー）
 
 ## 文言のルール

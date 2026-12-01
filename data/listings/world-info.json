@@ -1,0 +1,16 @@
+{
+  "slug": "world-info",
+  "packageId": "com.worldinfo.app",
+  "bundleId": "com.worldinfo.app",
+  "title": "World Info",
+  "playUrl": "https://play.google.com/store/apps/details?id=com.worldinfo.app",
+  "appStoreUrl": null,
+  "screenshots": [
+    "/apps/world-info/screenshots/01.webp",
+    "/apps/world-info/screenshots/02.webp",
+    "/apps/world-info/screenshots/03.webp",
+    "/apps/world-info/screenshots/04.webp"
+  ],
+  "description": "さまざまな国に興味を持ったことはありますか?それぞれの機能を一目で比較してみませんか?これ以上探さない！アプリケーションを使用すると、230 か国に関する膨大な情報をすぐに調べて対比することができます。\n\n主な特徴:\n\n簡単な比較: 2 つの国を並べて簡単に比較し、次のような主要なカテゴリにおける違いを見つけます。\n- 首都\n- 通貨\n- 表面積\n- 人口\nさらにもっと！\n\n通貨換算: 通貨コードを覚える必要はありません。統合された Google Finance 機能を使用すると、任意の 2 か国の為替レートを即座に表示できるため、通貨の理解と比較が容易になります。\n\n有益なヒント: 役立つヒントやハイライトによって各国についての洞察が得られ、比較のための貴重な情報とコンテキストが提供されます。\n旅行者、学生、または単に世界に興味がある人であっても、このアプリケーションは、さまざまな国の多様な特徴を探索し理解するための頼りになるアプリです。今すぐダウンロードして、あなたの周りの魅力的な世界を発見しましょう!\n\nこのアプリには230か国の情報が含まれています。\n\nグーグルファイナンスのページからレート情報をすぐに見ることができます。各国の通貨コードを覚える必要はありません。\n\n2か国の比較を楽しんで、それぞれの国のヒントを手に入れましょう！",
+  "fetchedAt": "2026-12-01"
+}
