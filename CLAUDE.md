@@ -35,7 +35,7 @@
 src/content/types.ts          AppLP（LP 1 つ分の設定の型）。各項目の意味はコメント参照
 src/content/apps/<slug>.ts    アプリごとの設定（文言・色・画像・ストア URL）
 src/content/site.ts           LP の並び順、LP なしの自社アプリ、サイト名
-src/components/               Hero / Features / Footer / StoreBadges / Screenshot / SiteHeader（全アプリ共通）、News*（お知らせ）
+src/components/               Hero / Features / Footer / StoreBadges / Screenshot / Trailer / SiteHeader（全アプリ共通）、News*（お知らせ）
 src/components/ui/            shadcn/ui のコンポーネント（CLI で追加。components.json）
 src/app/[app]/page.tsx        LP（generateStaticParams で静的生成。未登録の slug は 404）
 src/app/[app]/news/           アプリ別のお知らせ一覧
@@ -95,6 +95,7 @@ Node は `.nvmrc`（24）。CI（`.github/workflows/ci.yml`）は PR ごとに l
 - 2026-11-26: ストアで公開済みのアプリ（ピアノタップ・クラシック名曲プレイヤー・扶養バイト管理・タビポケ）の LP を追加。ストア未公開のアプリ（cookhub・tora・radigollira・クチコミ番）は公開されてから追加する
 - 2026-11-26: dopadatsu・data-holder・stacklens・ピアノタップは素の日本語の画面が手元に無いため card 表示。各リポジトリで素の画面を撮ったら `device` に切り替える
 - 2026-12-01: えもじ Pop（App Store のみ）と World Info（Play に出ている旧版）の LP を追加。World Info はフッターの「LP なし」一覧から LP 付きに移した
+- 2026-12-01: えもじ Pop の LP のヒーローに公式トレーラー（YouTube ショート）を埋め込み。再生ボタンを押すまで YouTube へ通信しない形（自前のサムネイル＋youtube-nocookie.com）にして、「Cookie を置かない」方針を保つ
 - 2026-11-12: データホルダーの NFC 読み取り画面のスクショはまだ無い。POINT 03 はテキストのみのまま。用意できたら `public/apps/data-holder/screenshots/` に置き、`features[2].image` に指定する
 
 ## 未決事項
