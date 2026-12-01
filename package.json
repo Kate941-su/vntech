@@ -10,7 +10,9 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "fetch-listing": "node scripts/fetch-store-listing.mjs"
+    "fetch-listing": "node scripts/fetch-store-listing.mjs",
+    "import-screens": "bash scripts/import-screens.sh",
+    "contact-sheet": "bash scripts/contact-sheet.sh"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
