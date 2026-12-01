@@ -14,6 +14,12 @@ const app: AppLP = {
     headline: "好きな絵文字 5 体で、\nなぞって消すパズル",
     lead: "びんの中に落ちてくる絵文字を、指でなぞってつないで消す落ちものパズルです。60 秒でどこまで点を伸ばせるかを競います。オフラインですべて遊べて、アカウント登録はいりません。",
     screenshots: ["/apps/emojipop/screens/home.webp", "/apps/emojipop/screens/game.webp"],
+    // 公式トレーラー（https://youtube.com/shorts/8el-SRn9mgg）。サムネイルは YouTube のものを 9:16 に切り出した
+    trailer: {
+      youtubeId: "8el-SRn9mgg",
+      title: "えもじ Pop 公式トレーラー",
+      poster: "/apps/emojipop/trailer-poster.webp",
+    },
   },
   features: [
     {

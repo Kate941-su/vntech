@@ -3,10 +3,12 @@ import type { AppLP } from "@/content/types";
 import { Badge } from "@/components/ui/badge";
 import { Screenshot } from "./Screenshot";
 import { StoreBadges } from "./StoreBadges";
+import { Trailer } from "./Trailer";
 
 /** 1. アプリの概要: アイコン＋見出し＋短い宣伝＋ストアへのボタン＋端末画面（白地。色はアクセントの印だけ） */
 export function Hero({ app }: { app: AppLP }) {
   const [front, back] = app.hero.screenshots;
+  const trailer = app.hero.trailer;
   const platforms = [app.stores.appStore && "iPhone", app.stores.googlePlay && "Android"].filter(Boolean) as string[];
 
   return (
@@ -44,17 +46,20 @@ export function Hero({ app }: { app: AppLP }) {
           <StoreBadges stores={app.stores} appName={app.name} className="mt-8" />
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-md items-end justify-center gap-4 sm:gap-6" aria-hidden>
+        <div className="relative mx-auto flex w-full max-w-md items-end justify-center gap-4 sm:gap-6">
           {back && (
             <Screenshot
               src={back}
               alt=""
               shots={app.screenshots}
               sizes="(max-width: 768px) 40vw, 220px"
-              className="mb-10 w-[42%] shrink-0"
+              className={trailer ? "mb-16 w-[42%] shrink-0" : "mb-10 w-[42%] shrink-0"}
             />
           )}
-          {front && (
+          {trailer ? (
+            <Trailer trailer={trailer} className="w-[52%] shrink-0" />
+          ) : (
+            front && (
             <Screenshot
               src={front}
               alt=""
@@ -63,6 +68,7 @@ export function Hero({ app }: { app: AppLP }) {
               priority
               className={back ? "w-[50%] shrink-0" : "w-[60%] shrink-0"}
             />
+            )
           )}
         </div>
       </div>

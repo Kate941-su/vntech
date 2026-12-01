@@ -12,6 +12,16 @@ export type Feature = {
   image?: string;
 };
 
+/** トレーラー動画（YouTube。縦長のショートを想定） */
+export type Trailer = {
+  /** YouTube の動画 ID（https://youtube.com/shorts/<ID>） */
+  youtubeId: string;
+  /** 動画のタイトル（iframe の title と再生ボタンの読み上げに使う） */
+  title: string;
+  /** 再生前に出すサムネイル（public/ からのパス、9:16）。押すまで YouTube へは通信しない */
+  poster: string;
+};
+
 /** LP を持つアプリ 1 つ分の設定。src/content/apps/<slug>.ts に 1 ファイルずつ置く */
 export type AppLP = {
   /** URL になる（/<slug>）。英小文字・数字・- のみ */
@@ -47,6 +57,8 @@ export type AppLP = {
     lead: string;
     /** ヒーロー右側に並べて見せるスクショ（1〜2 枚。1 枚目が手前） */
     screenshots: string[];
+    /** あれば、手前のスクショの代わりにトレーラー動画を出す（スクショは 2 枚目だけを奥に出す） */
+    trailer?: Trailer;
   };
 
   /** 2〜4 個 */
