@@ -62,7 +62,18 @@ description: 自社モバイルアプリの宣伝 LP（このリポジトリの 
      "$CH" --headless=new --hide-scrollbars --window-size=1280,3600 --screenshot=<出力.png> http://localhost:3000/<slug>
      # スマホ幅: <iframe src="http://localhost:3000/<slug>" width=390 height=2400> を並べた HTML を --virtual-time-budget=4000 で撮る
      ```
-7. **CLAUDE.md の「アプリ一覧」表を更新**し、コミット → push → PR（マージはユーザー）
+7. **公開のお知らせを書く**（`app-news` スキル。初公開の記事 `news/<日付>-<slug>-release.md`）
+8. **CLAUDE.md の「アプリ一覧」表を更新**し、コミット → push → PR（マージはユーザー）
+
+## バージョンが上がったとき（既存の LP の更新）
+
+アプリの新しいバージョンがストアに出たら、LP とお知らせを同じ PR で更新する。
+
+1. ストアの掲載文を取り込み直す（`npm run fetch-listing -- <slug> ...`）。`git diff data/listings/<slug>.json` で変わった文言を確認する。取り込みで `screenshots/` が置き換わるので、`device` 表示のアプリは不要になった `screenshots/` を消す
+2. 画面が変わっていれば、アプリのリポジトリの素の画面を `import-screens` で取り込み直す。フィーチャーグラフィックやアイコンが変わっていれば差し替える
+3. `src/content/apps/<slug>.ts` の見出し・宣伝文・機能・注意書き（課金・広告の有無など）を新しい掲載文に合わせる。無くなった機能や、変わった無料／有料の範囲を残さない
+4. **お知らせを 1 本追加する**（`app-news` スキル。バージョン更新ごとに必ず）
+5. 確認（下の手順 6）→ PR
 
 ## 文言のルール
 
