@@ -8,9 +8,10 @@ import fuyoshift from "./apps/fuyoshift";
 import tabipoke from "./apps/tabipoke";
 import emojipop from "./apps/emojipop";
 import worldInfo from "./apps/world-info";
+import fixyourentirelife from "./apps/fixyourentirelife";
 
 /** LP を持つアプリ。並び順がトップページとフッターの一覧の順になる */
-export const apps: AppLP[] = [dopadatsu, dataHolder, stacklens, pianotap, classicplayer, fuyoshift, tabipoke, emojipop, worldInfo];
+export const apps: AppLP[] = [dopadatsu, dataHolder, stacklens, pianotap, classicplayer, fuyoshift, tabipoke, emojipop, worldInfo, fixyourentirelife];
 
 /** LP を持たない自社アプリ（フッターの一覧にだけ載せる） */
 export const externalApps: ExternalApp[] = [

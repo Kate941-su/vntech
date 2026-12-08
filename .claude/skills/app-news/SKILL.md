@@ -1,11 +1,19 @@
 ---
 name: app-news
-description: このサイトの「お知らせ」（news/*.md）に、アプリのアップデートや新機能を紹介する記事を追加する。アプリのリポジトリの、前回リリースからの実際の変更をもとに下書きする。「お知らせを書いて」「アップデートの記事を作って」「新機能を紹介したい」「〇〇 1.2.0 のお知らせ」「リリースしたのでサイトにも載せて」と言われたときに使う。
+description: このサイトの「お知らせ」（news/*.md）に、アプリのアップデートや新機能を紹介する記事を追加する。アプリのバージョンを上げてストアで公開したら、毎回 1 本追加する。アプリのリポジトリの、前回リリースからの実際の変更をもとに下書きする。「お知らせを書いて」「アップデートの記事を作って」「新機能を紹介したい」「〇〇 1.2.0 のお知らせ」「リリースしたのでサイトにも載せて」「LP を新しいバージョンに合わせて」と言われたとき、app-lp スキルで新しいアプリを追加したときに使う。
 ---
 
 # お知らせ記事の追加
 
-記事は `news/<YYYY-MM-DD>-<id>.md` に 1 本ずつ置く。マージすると `/news`、`/<slug>/news`、`/news/<ファイル名>`、LP の「お知らせ」欄（最新 3 件）、`/news/feed.xml` に反映される。
+## いつ書くか（2026-12-08 ユーザー決定）
+
+- **アプリのバージョンを上げてストアで公開したら、毎回お知らせを 1 本追加する**（メジャー・マイナー・パッチとも。`1.2.0`・`1.2.1` のそれぞれに 1 本）。利用者に見える変更が不具合の修正だけでも、短い記事にする
+- 新しいアプリを LP に追加したとき（＝初めて公開したとき）も、公開のお知らせ（`category: info`、`version` は公開した版）を 1 本書く
+- LP の更新とお知らせは同じ PR に入れる（app-lp スキルの「バージョンが上がったとき」）
+- 同じ日に複数のストアで出た版は 1 本にまとめる。ストアごとに配信日が違う場合は、先に出た日付で書き、本文に「Google Play は〇日から」のように書く
+- ストアの配信状況は、App Store なら `curl -s "https://itunes.apple.com/lookup?bundleId=<bundleId>&country=jp"` の `version` と `currentVersionReleaseDate`（UTC。日本時間に直して `date` にする）で確かめられる
+
+記事は `news/<YYYY-MM-DD>-<id>.md` に 1 本ずつ置く（`<id>` は `<slug>-<バージョンを - でつないだもの>`。例: `2026-12-05-dopadatsu-2-0-0.md`、初公開は `<slug>-release`）。マージすると `/news`、`/<slug>/news`、`/news/<ファイル名>`、LP の「お知らせ」欄（最新 3 件）、`/news/feed.xml` に反映される。
 
 ## 1. 何の記事かを決める
 
@@ -17,6 +25,15 @@ description: このサイトの「お知らせ」（news/*.md）に、アプリ�
   | `dopadatsu` | `~/dopadatsu`（Flutter 本体は `dopadatsu/dopadatsu/`） | `pubspec.yaml` の `version` |
   | `data-holder` | `~/data-holder` | `pubspec.yaml` |
   | `stacklens` | `~/stacklens` | `pubspec.yaml` |
+  | `pianotap` | `~/piano` | `pubspec.yaml` |
+  | `classicplayer` | `~/classicmusic` | `pubspec.yaml` |
+  | `fuyoshift` | `~/arbeit` | `pubspec.yaml` |
+  | `tabipoke` | `~/tabipoke` | `pubspec.yaml` |
+  | `emojipop` | `~/emojipop` | `pubspec.yaml` |
+  | `world-info` | `~/world_info_flutter` | `pubspec.yaml` |
+  | `fixyourentirelife` | `~/fixyourlife` | `pubspec.yaml` |
+
+- リリースノートを `docs/release-notes/<バージョン>.md` などに残しているリポジトリ（dopadatsu）は、それを根拠に使う
 
 - **ストアで公開済みかを確認する**。審査中・段階的公開の途中なら、記事を書いても公開日（`date`）はストアで配信が始まる日にし、マージはその日以降にするようユーザーに伝える。未公開の機能を先に告知しない
 
