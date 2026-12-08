@@ -36,7 +36,7 @@
 src/content/types.ts          AppLP（LP 1 つ分の設定の型）。各項目の意味はコメント参照
 src/content/apps/<slug>.ts    アプリごとの設定（文言・色・画像・ストア URL）
 src/content/site.ts           LP の並び順、LP なしの自社アプリ、サイト名
-src/components/               Hero / Features / Footer / StoreBadges / Screenshot / SiteHeader（全アプリ共通）、News*（お知らせ）
+src/components/               Hero / Features / Footer / StoreBadges / Screenshot / Trailer / SiteHeader（全アプリ共通）、News*（お知らせ）
 src/components/ui/            shadcn/ui のコンポーネント（CLI で追加。components.json）
 src/app/[app]/page.tsx        LP（generateStaticParams で静的生成。未登録の slug は 404）
 src/app/[app]/news/           アプリ別のお知らせ一覧

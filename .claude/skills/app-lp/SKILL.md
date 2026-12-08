@@ -48,6 +48,12 @@ description: 自社モバイルアプリの宣伝 LP（このリポジトリの 
    - `stores`: App Store に無いアプリ（Android 専用など）は `appStore` を書かない → バッジが出ない
    - `links`: プライバシーポリシー・サポートは `https://privacy-policy-root.vercel.app/<name>`（そのリポジトリの `policies/` `support/` にある名前。slug と違うことがある。例: stacklens → `stack-lens`）。`curl -o /dev/null -w '%{http_code}'` で 200 を確認してから書く
    - `seo.ogImage`: 日本語のフィーチャーグラフィック（1024x500）があれば `public/apps/<slug>/feature-graphic.png` に置いて指定。無ければ省略（アイコンになる）
+   - **トレーラー動画**（YouTube ショート）があれば `hero.trailer` に書く。ヒーローの手前の端末が動画になる（スクショは 2 枚目だけ奥に出る）。サムネイルは自前で用意し、再生ボタンを押すまで YouTube へ通信しない（Cookie を置かない方針のため。読み込み先は youtube-nocookie.com）
+     ```sh
+     curl -s -o /tmp/yt.jpg https://i.ytimg.com/vi/<ID>/maxresdefault.jpg          # 1280x720。縦長の動画は左右がぼかしの帯
+     ffmpeg -v error -y -i /tmp/yt.jpg -vf "crop=404:720:438:0" /tmp/poster.png     # 中央の 9:16 を切り出す
+     cwebp -quiet -q 82 /tmp/poster.png -o public/apps/<slug>/trailer-poster.webp
+     ```
 5. **登録**: `src/content/site.ts` の `apps` に import して加える（並び順＝表示順）。LP を作らないアプリは `externalApps` に入れるだけ（`externalApps` にあったアプリに LP を作ったら、そこからは消す）
 6. **確認**: `npm run lint && npm run typecheck && npm run build`、`npx next start` で PC 幅とスマホ幅を目視
    - ヘッドレス Chrome はウィンドウを約 500px 未満にできない。スマホ幅は 390px の iframe を並べた HTML を撮る
